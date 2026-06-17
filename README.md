@@ -89,14 +89,6 @@ python train_visualize.py           # 训练集可视化 + 过拟合检测
 | 数据增强 | 随机缩放 (0.5~2×) + 水平翻转 + 随机裁剪 |
 | 损失函数 | CrossEntropy (ignore_label=255) |
 
-## 训练进度
-
-| Epoch | Val mIoU | Train mIoU | Loss | 备注 |
-|-------|----------|------------|------|------|
-| 10 | 38.05% | — | ~0.50 | 首次跑通 |
-| 35 | 50.0% | 54.0% | — | 继续训练中 |
-| 55 (目标) | ~56-58% | — | — | 预算限制 |
-
 ## 19 类分割类别
 
 road, sidewalk, building, wall, fence, pole, traffic light, traffic sign,
