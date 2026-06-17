@@ -44,14 +44,19 @@ Python >= 3.11
 # 验证数据集
 python dataset.py
 
-### 2. 训练
+### 2. 下载预训练权重
+# MindSpore 官方 MobileNetV2 (OpenImage 预训练, Ascend 格式)
+wget -P ./pretrained \
+  https://download.mindspore.cn/model_zoo/official/lite/mobilenetv2_openimage_lite/mobilenetv2_ascend.ckpt
+
+### 3. 训练
 python train_resume.py              # 自动从断点续训
 # 修改 epochs 控制总轮数（编辑 train_resume.py 的 CONFIG['epochs']）
 
-### 3. 评估
+### 4. 评估
 python eval.py ./checkpoints/best_model.ckpt
 
-### 4. 可视化
+### 5. 可视化
 python visualize.py                 # 验证集分割效果图
 python train_visualize.py           # 训练集可视化 + 过拟合检测
 ```
