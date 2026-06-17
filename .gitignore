@@ -1,0 +1,27 @@
+# Checkpoints & logs
+checkpoints/
+logs/
+
+# Pretrained weights
+pretrained/
+
+# Visualization & results
+vis_results/
+eval_result.txt
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

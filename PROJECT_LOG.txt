@@ -1,0 +1,27 @@
+# DeepLabV3+ MobileNetV2 项目记录
+# 2026-06-15
+
+## 文件结构
+backbone.py          — MobileNetV2 backbone, output_stride=8, 加载预训练权重
+ASPP.py              — ASPP 模块 (in=320, rates=12/24/36)
+decoder.py           — Decoder, 融合 low_feat(H/4) + ASPP(H/8)
+deeplabv3plus.py     — 完整模型, 输入输出同分辨率, 21类
+
+## 数据流
+Input(H,W,3) → Backbone → low_feat(H/4,24) + high_feat(H/8,320)
+                        → ASPP → (H/8,256)
+                        → Decoder → (H/4,256)
+                        → Upsample 4x + Conv1x1 → (H,W,21)
+
+## backbone 权重加载解决的3个问题
+1. 预训练是扁平编号(features.0~18)，代码是分层分组(features_0~7 + block索引)
+   → build_backbone() 内建 flat→hierarchical 映射表
+2. Ascend checkpoint 的 depthwise conv 权重是 (1,C,k,k)，MindSpore 期望 (C,1,k,k)
+   → 自动检测并 transpose (共17个)
+3. checkpoint 里有 head/moments/global_step/momentum 等非backbone参数
+   → 自动过滤跳过 (共168个)
+
+## 当前状态
+- 所有模块已通过验证: python deeplabv3plus.py ✓
+- 预训练权重加载成功 ✓
+- 下一步: 训练脚本 (loss + 数据 + 优化器)
